@@ -1,0 +1,209 @@
+@if (product(); as p) {
+  <!-- sticky product sub-nav -->
+  <div class="subnav">
+    <div class="container subnav-inner">
+      <span class="sub-title">{{ p.name }}</span>
+      <div class="sub-right">
+        <span class="muted sub-price">{{ ready() ? (total() | rand) : 'From ' + (from() | rand) }}</span>
+        <a class="btn btn-accent btn-xs" href="#configure">Buy</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="container buy">
+    <!-- gallery -->
+    <div class="gallery">
+      <div class="stage">
+        @for (src of p.images; track src) {
+          <img [src]="src" [alt]="p.name + ' — view ' + ($index + 1)" [class.on]="$index === imageIndex()"
+               [attr.loading]="$index === 0 ? 'eager' : 'lazy'">
+        }
+        @if (p.images.length > 1) {
+          <button class="arrow prev" type="button" (click)="step(-1)" aria-label="Previous image">‹</button>
+          <button class="arrow next" type="button" (click)="step(1)" aria-label="Next image">›</button>
+        }
+        @if (finish(); as f) {
+          <span class="finish-tag"><i [style.background]="f.hex"></i>{{ f.name }}</span>
+        }
+      </div>
+      @if (p.images.length > 1) {
+        <div class="thumbs" role="tablist" aria-label="Product images">
+          @for (src of p.images; track src) {
+            <button type="button" role="tab" [class.on]="$index === imageIndex()" [attr.aria-selected]="$index === imageIndex()"
+                    (click)="imageIndex.set($index)" [attr.aria-label]="'Show image ' + ($index + 1)">
+              <img [src]="src" alt="" loading="lazy">
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- configurator -->
+    <div class="config" id="configure">
+      <a class="crumb" routerLink="/store" [queryParams]="{ c: p.category }">‹ {{ category() }}</a>
+      @if (p.isNew) { <p class="badge">New</p> }
+      <h1 class="name">Buy {{ p.name }}</h1>
+      <p class="tagline">{{ p.tagline }}</p>
+      <p class="from">From {{ from() | rand }}</p>
+      <p class="desc">{{ p.description }}</p>
+
+      <!-- size -->
+      <fieldset class="step">
+        <legend><span class="strong">Size.</span> <span class="muted">Which size is right for you?</span></legend>
+        <div class="options">
+          @for (s of p.sizes; track s.id) {
+            <button type="button" class="opt" [class.on]="sizeId() === s.id" (click)="pickSize(s.id)" [attr.aria-pressed]="sizeId() === s.id">
+              <span class="opt-main">
+                <span class="opt-label">{{ s.label }}</span>
+                @if (s.detail) { <span class="opt-detail">{{ s.detail }}</span> }
+              </span>
+              <span class="opt-price">{{ p.basePrice + s.delta | rand }}</span>
+            </button>
+          }
+        </div>
+        @if (isCustom()) {
+          <div class="custom-dims">
+            <p class="cd-title">Enter your measurements</p>
+            <div class="cd-row">
+              <label class="field">
+                <span>{{ p.dims?.[0] }} (cm)</span>
+                <input class="input" type="number" inputmode="numeric" min="30" max="1000" placeholder="e.g. 160"
+                       [value]="dimA() ?? ''" (input)="setDim('a', $any($event.target).value)">
+              </label>
+              <span class="cd-x" aria-hidden="true">×</span>
+              <label class="field">
+                <span>{{ p.dims?.[1] }} (cm)</span>
+                <input class="input" type="number" inputmode="numeric" min="30" max="1000" placeholder="e.g. 200"
+                       [value]="dimB() ?? ''" (input)="setDim('b', $any($event.target).value)">
+              </label>
+            </div>
+            @if (!dimsValid() && (dimA() != null || dimB() != null)) {
+              <p class="error">Please enter both measurements between 30 and 1000 cm.</p>
+            }
+            <p class="hint">Not sure? Pick any size and we’ll confirm exact measurements — or <a class="link" routerLink="/contact" [queryParams]="{ topic: 'consultation' }">book a free measure</a>. Final price is confirmed with your measurements.</p>
+          </div>
+        }
+      </fieldset>
+
+      <!-- finish -->
+      <fieldset class="step" [class.locked]="!sizeId()">
+        <legend><span class="strong">Finish.</span> <span class="muted">Pick your fabric or colour.</span></legend>
+        <div class="swatches">
+          @for (f of p.finishes; track f.id) {
+            <button type="button" class="sw" [class.on]="finishId() === f.id" (click)="pickFinish(f.id)"
+                    [attr.aria-pressed]="finishId() === f.id" [attr.aria-label]="f.name" [title]="f.name">
+              <span [style.background]="f.hex"></span>
+            </button>
+          }
+        </div>
+        <p class="sw-name">{{ finish()?.name ?? 'Choose a finish' }}</p>
+        <p class="hint">Want a swatch in your hand first? <a class="link" routerLink="/contact" [queryParams]="{ topic: 'swatches' }">Request free samples</a></p>
+      </fieldset>
+
+      <!-- add-ons -->
+      @if (p.addons.length) {
+        <fieldset class="step" [class.locked]="!finishId()">
+          <legend><span class="strong">Extras.</span> <span class="muted">Make it yours.</span></legend>
+          <div class="options">
+            @for (a of p.addons; track a.id) {
+              <button type="button" class="opt check" [class.on]="addonIds().includes(a.id)" (click)="toggleAddon(a.id)"
+                      [attr.aria-pressed]="addonIds().includes(a.id)">
+                <span class="tick" aria-hidden="true"></span>
+                <span class="opt-main">
+                  <span class="opt-label">{{ a.label }}</span>
+                  @if (a.detail) { <span class="opt-detail">{{ a.detail }}</span> }
+                </span>
+                <span class="opt-price">{{ a.delta === 0 ? 'Included' : delta(a.delta) }}</span>
+              </button>
+            }
+          </div>
+        </fieldset>
+      }
+
+      <!-- summary -->
+      <div class="summary" [class.ready]="ready()">
+        <div class="sum-row">
+          <div>
+            <p class="sum-name">{{ p.name }}{{ size() ? ', ' + sizeText() : '' }}</p>
+            <p class="muted small">
+              {{ finish()?.name ?? 'Select size and finish' }}
+              @for (a of addons(); track a.id) { · {{ a.label }} }
+            </p>
+          </div>
+          <p class="sum-total">{{ total() | rand }}</p>
+        </div>
+        <p class="muted small lead-time">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
+          Made to order · ready in {{ p.leadTime }}
+        </p>
+
+        <div class="qty-row">
+          <label class="qty">
+            <span class="sr-only">Quantity</span>
+            <button type="button" (click)="qty.set(qty() > 1 ? qty() - 1 : 1)" aria-label="Decrease quantity">−</button>
+            <span>{{ qty() }}</span>
+            <button type="button" (click)="qty.set(qty() < 10 ? qty() + 1 : 10)" aria-label="Increase quantity">+</button>
+          </label>
+          <button class="btn btn-accent grow" type="button" [disabled]="!ready()" (click)="addToBag()">Add to Bag</button>
+        </div>
+
+        @if (added()) {
+          <div class="added" role="status">
+            <span>✓ Added to your bag.</span>
+            <a class="btn btn-primary btn-xs" routerLink="/bag">Review bag</a>
+          </div>
+        }
+
+        <a class="link wa" [href]="waLink()" target="_blank" rel="noopener">Ask about this on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section class="section bg-mist">
+    <div class="container">
+      <h2 class="headline center" reveal>Why you’ll love {{ p.name }}.</h2>
+      <div class="features">
+        @for (f of p.features; track f) {
+          <div class="feat" reveal [revealDelay]="$index * 90">
+            <span class="dot"></span>
+            <p>{{ f }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- specs -->
+  <section class="section">
+    <div class="container-narrow">
+      <h2 class="title" reveal>Tech specs</h2>
+      <dl class="specs" reveal>
+        @for (s of p.specs; track s.label) {
+          <div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>
+        }
+        <div><dt>Lead time</dt><dd>{{ p.leadTime }}</dd></div>
+        <div><dt>Sizes</dt><dd>{{ p.sizes.map(sizeLabel).join(' · ') }}</dd></div>
+        <div><dt>Finishes</dt><dd>{{ p.finishes.length }} standard options, or bring your own fabric</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- related -->
+  <section class="section bg-mist">
+    <div class="container">
+      <h2 class="headline" reveal>You may also like.</h2>
+      <div class="related">
+        @for (r of related(); track r.slug) {
+          <app-product-card [product]="r" reveal [revealDelay]="$index * 90" />
+        }
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="section container center">
+    <h1 class="headline">We couldn’t find that piece.</h1>
+    <p class="lead">It may have moved — have a look around the store.</p>
+    <div class="cta-row center" style="margin-top:24px"><a class="btn btn-primary" routerLink="/store">Visit the store</a></div>
+  </section>
+}

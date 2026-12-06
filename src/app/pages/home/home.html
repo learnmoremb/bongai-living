@@ -1,0 +1,138 @@
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow hero-in" style="--d:0">Beds · Headboards · Interiors</p>
+    <h1 class="display hero-in" style="--d:1">Sleep, <span class="grad-text">sculpted.</span></h1>
+    <p class="lead hero-in" style="--d:2">Upholstered beds, feature walls and media walls — designed, handmade and installed by Bongai Living.</p>
+    <div class="cta-row hero-in" style="--d:3">
+      <a class="btn btn-primary" routerLink="/store">Shop the collection</a>
+      <a class="link" routerLink="/services">Book a free design consult</a>
+    </div>
+  </div>
+  <div class="hero-img hero-in" style="--d:4">
+    <img src="img/bed-hotel-suite.webp" alt="Hotel-style bedroom with white channel bed, bench and lit wall panels" fetchpriority="high">
+  </div>
+</section>
+
+<!-- ===== Dark full-width tile ===== -->
+<section class="feature bg-night">
+  <div class="feature-copy" reveal>
+    <p class="eyebrow" style="color:#d6a774">Media Walls</p>
+    <h2 class="headline">Marble Glow</h2>
+    <p class="lead">Stone, light and shadow. Your lounge, redesigned.</p>
+    <div class="cta-row center">
+      <a class="btn btn-light" routerLink="/product/marble-glow">Design yours</a>
+      <a class="link" routerLink="/store" [queryParams]="{ c: 'media-walls' }">See all media walls</a>
+    </div>
+  </div>
+  <div class="feature-img" reveal [revealDelay]="150">
+    <img src="img/tvwall-marble-led.webp" alt="Backlit marble-effect TV wall with floating console" loading="lazy">
+  </div>
+</section>
+
+<!-- ===== Suite tile ===== -->
+<section class="feature bg-cream">
+  <div class="feature-copy" reveal>
+    <p class="eyebrow">New · Signature collection</p>
+    <h2 class="headline">Aurelia</h2>
+    <p class="lead">Deep channels. Endless comfort. Our signature bed — made to order.</p>
+    <div class="cta-row center">
+      <a class="btn btn-primary" routerLink="/product/aurelia">Build yours</a>
+      <a class="link" routerLink="/store" [queryParams]="{ c: 'beds' }">Explore all beds</a>
+    </div>
+  </div>
+  <div class="feature-img" reveal [revealDelay]="150">
+    <img class="pos-top" src="img/bed-channel-cream-suite.webp" alt="Aurelia channel-tufted bed in cream with matching pedestals" loading="lazy">
+  </div>
+</section>
+
+<!-- ===== 2-up grid ===== -->
+<section class="grid">
+  @for (t of tiles; track t.title) {
+    <article class="tile" [class.dark]="t.dark" reveal [revealDelay]="($index % 2) * 120">
+      <div class="tile-copy">
+        @if (t.eyebrow) { <p class="eyebrow">{{ t.eyebrow }}</p> }
+        <h2 class="title-xl">{{ t.title }}</h2>
+        <p class="tile-sub">{{ t.sub }}</p>
+        <div class="cta-row center">
+          <a class="btn btn-sm" [class.btn-light]="t.dark" [class.btn-primary]="!t.dark" [routerLink]="t.learn">Learn more</a>
+          @if (t.buy) { <a class="link" [routerLink]="t.buy">Buy</a> }
+        </div>
+      </div>
+      <img [src]="t.image" [alt]="t.title" loading="lazy">
+    </article>
+  }
+</section>
+
+<!-- ===== Why Bongai Living ===== -->
+<section class="section">
+  <div class="container">
+    <h2 class="headline center" reveal>Why Bongai Living.</h2>
+    <div class="pillars">
+      @for (p of pillars; track p.title) {
+        <div class="pillar" reveal [revealDelay]="$index * 100">
+          <span class="icon" [attr.data-icon]="p.icon" aria-hidden="true">
+            @switch (p.icon) {
+              @case ('ruler') { <svg viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21l-4-4Zm4-2 1.5 1.5M10 12l1.5 1.5M13 9l1.5 1.5M16 6l1.5 1.5"/></svg> }
+              @case ('hand') { <svg viewBox="0 0 24 24"><path d="M12 3c2 3 6 5 6 10a6 6 0 0 1-12 0c0-2.5 1.5-4 3-5 0 2 1 3 2 3-1-3 0-6 1-8Z"/></svg> }
+              @case ('truck') { <svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg> }
+              @default { <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Zm4 5h8M8 13h5"/></svg> }
+            }
+          </span>
+          <h3>{{ p.title }}</h3>
+          <p class="muted">{{ p.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Category scroller ===== -->
+<section class="section bg-mist">
+  <div class="container">
+    <div class="row-head" reveal>
+      <h2 class="headline">Explore the collection.</h2>
+      <a class="link" routerLink="/store">Visit the store</a>
+    </div>
+  </div>
+  <div class="scroller" reveal>
+    @for (c of categories; track c.id) {
+      <a class="cat card" routerLink="/store" [queryParams]="{ c: c.id }">
+        <img [src]="c.image" [alt]="c.name" loading="lazy">
+        <div class="cat-copy">
+          <h3>{{ c.name }}</h3>
+          <p>{{ c.blurb }}</p>
+        </div>
+      </a>
+    }
+  </div>
+</section>
+
+<!-- ===== Process ===== -->
+<section class="section process bg-night">
+  <div class="container">
+    <p class="eyebrow center" style="color:#d6a774" reveal>How it works</p>
+    <h2 class="headline center" reveal>From first sketch<br><span class="grad-text">to first night.</span></h2>
+    <ol class="steps">
+      @for (s of steps; track s.n) {
+        <li reveal [revealDelay]="$index * 120">
+          <span class="n">{{ s.n }}</span>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="section cta">
+  <div class="container-narrow center" reveal>
+    <h2 class="headline">Let’s design your room.</h2>
+    <p class="lead">Book a free consultation, or send us a photo of your space on WhatsApp.</p>
+    <div class="cta-row center" style="margin-top:28px">
+      <a class="btn btn-primary" routerLink="/contact">Book a consultation</a>
+      <a class="btn btn-ghost" [href]="wa" target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </div>
+  </div>
+</section>
