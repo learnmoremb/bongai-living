@@ -48,15 +48,23 @@
 /* ---------- configurator ---------- */
 .crumb { font-size: 14px; color: var(--link); }
 .crumb:hover { text-decoration: underline; }
-.badge { margin: 18px 0 0; }
+.top-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.crumb { min-height: 44px; display: inline-flex; align-items: center; }
+.new-pill { background: var(--accent-soft); padding: 4px 10px; border-radius: 980px; }
 .name { font-size: clamp(32px, 4vw, 48px); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; margin: 4px 0 0; }
 .tagline { font-size: 21px; color: var(--ink-2); margin: 6px 0 0; }
 .from { margin: 14px 0 0; font-size: 17px; }
 .desc { color: var(--ink-2); margin: 18px 0 0; }
 
-.step { border: 0; padding: 0; margin: 40px 0 0; transition: opacity .3s; min-width: 0; }
-.step.locked { opacity: .45; }
-legend { font-size: 21px; letter-spacing: -.02em; margin-bottom: 14px; padding: 0; }
+.step { border: 0; padding: 0; margin: 40px 0 0; min-width: 0; scroll-margin-top: 120px; }
+legend { font-size: 21px; letter-spacing: -.02em; margin-bottom: 14px; padding: 0; display: flex; align-items: baseline; flex-wrap: wrap; }
+.num {
+  width: 26px; height: 26px; border-radius: 50%; margin-right: 10px; flex: none; align-self: center;
+  display: inline-grid; place-items: center; font-size: 13px; font-weight: 700;
+  background: var(--mist); color: var(--ink-2); border: 1px solid var(--line); transition: all .25s var(--ease);
+}
+.num.done { background: var(--ok); border-color: var(--ok); color: transparent; position: relative; }
+.num.done::after { content: ""; position: absolute; left: 9px; top: 5px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .strong { font-weight: 600; margin-right: .3em; }
 .options { display: grid; gap: 12px; }
 .opt {
@@ -130,7 +138,36 @@ legend { font-size: 21px; letter-spacing: -.02em; margin-bottom: 14px; padding: 
   .arrow { opacity: 1; }
   .related { grid-template-columns: 1fr; }
 }
+/* ---------- phone buy bar ---------- */
+.buybar { display: none; }
+@media (max-width: 900px) {
+  .buybar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 95;
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, .94); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 1px solid rgba(0, 0, 0, .1); box-shadow: 0 -6px 24px rgba(0, 0, 0, .06);
+  }
+  .bb-info { flex: 1; display: grid; min-width: 0; }
+  .bb-info strong { font-size: 19px; letter-spacing: -.02em; }
+  .bb-info span { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .buybar .btn { flex: none; min-width: 140px; }
+  :host { display: block; padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .subnav .btn-xs { display: none; }
+}
+
 @media (max-width: 600px) {
+  .buy { padding-top: 16px; }
+  .stage { aspect-ratio: 1 / 1; border-radius: 18px; margin-inline: -4px; }
+  .thumbs button { flex-basis: 60px; height: 60px; }
+  .name { font-size: 30px; }
+  .tagline { font-size: 18px; }
+  .opt { padding: 14px 16px; }
+  .sw { width: 48px; height: 48px; }
+  .summary { padding: 18px; }
+  .qty button { width: 44px; height: 46px; }
+  .cd-row { grid-template-columns: 1fr 1fr; }
+  .cd-x { display: none; }
   .features { grid-template-columns: 1fr; }
   .specs div { grid-template-columns: 1fr; gap: 4px; }
   .sub-price { display: none; }

@@ -82,7 +82,15 @@ type Tag = 'All' | GalleryItem['tag'];
     .close:hover, .nav:hover { background: rgba(255,255,255,.25); }
     .close { top: 20px; right: 20px; }
     .prev { left: 20px; } .next { right: 20px; }
-    @media (max-width: 600px) { .nav { top: auto; bottom: 20px; } }
+    @media (hover: none) { .cap { opacity: 1; transform: none; padding: 28px 10px 8px; font-size: 12px; } .cap small { font-size: 9.5px; } }
+    @media (max-width: 600px) {
+      .masonry { columns: 2; column-gap: 8px; padding-bottom: 48px; }
+      .tile { margin-bottom: 8px; border-radius: 12px; }
+      .nav { top: auto; bottom: calc(24px + env(safe-area-inset-bottom)); }
+      .close { top: 12px; right: 12px; }
+      figure { max-width: 100vw; }
+      figure img { border-radius: 0; max-height: 70vh; }
+    }
   `,
 })
 export class Gallery {

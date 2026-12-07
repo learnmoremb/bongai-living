@@ -40,16 +40,18 @@
 
     <!-- configurator -->
     <div class="config" id="configure">
-      <a class="crumb" routerLink="/store" [queryParams]="{ c: p.category }">‹ {{ category() }}</a>
-      @if (p.isNew) { <p class="badge">New</p> }
+      <div class="top-line">
+        <a class="crumb" routerLink="/store" [queryParams]="{ c: p.category }">‹ {{ category() }}</a>
+        @if (p.isNew) { <span class="badge new-pill">New</span> }
+      </div>
       <h1 class="name">Buy {{ p.name }}</h1>
       <p class="tagline">{{ p.tagline }}</p>
       <p class="from">From {{ from() | rand }}</p>
       <p class="desc">{{ p.description }}</p>
 
       <!-- size -->
-      <fieldset class="step">
-        <legend><span class="strong">Size.</span> <span class="muted">Which size is right for you?</span></legend>
+      <fieldset class="step" id="step-size">
+        <legend><span class="num" [class.done]="!!size() && dimsValid()">1</span><span class="strong">Size.</span> <span class="muted">Which size is right for you?</span></legend>
         <div class="options">
           @for (s of p.sizes; track s.id) {
             <button type="button" class="opt" [class.on]="sizeId() === s.id" (click)="pickSize(s.id)" [attr.aria-pressed]="sizeId() === s.id">
@@ -67,7 +69,7 @@
             <div class="cd-row">
               <label class="field">
                 <span>{{ p.dims?.[0] }} (cm)</span>
-                <input class="input" type="number" inputmode="numeric" min="30" max="1000" placeholder="e.g. 160"
+                <input class="input" id="dim-a" type="number" inputmode="numeric" min="30" max="1000" placeholder="e.g. 160"
                        [value]="dimA() ?? ''" (input)="setDim('a', $any($event.target).value)">
               </label>
               <span class="cd-x" aria-hidden="true">×</span>
@@ -86,8 +88,8 @@
       </fieldset>
 
       <!-- finish -->
-      <fieldset class="step" [class.locked]="!sizeId()">
-        <legend><span class="strong">Finish.</span> <span class="muted">Pick your fabric or colour.</span></legend>
+      <fieldset class="step" id="step-finish">
+        <legend><span class="num" [class.done]="!!finish()">2</span><span class="strong">Finish.</span> <span class="muted">Pick your fabric or colour.</span></legend>
         <div class="swatches">
           @for (f of p.finishes; track f.id) {
             <button type="button" class="sw" [class.on]="finishId() === f.id" (click)="pickFinish(f.id)"
@@ -102,8 +104,8 @@
 
       <!-- add-ons -->
       @if (p.addons.length) {
-        <fieldset class="step" [class.locked]="!finishId()">
-          <legend><span class="strong">Extras.</span> <span class="muted">Make it yours.</span></legend>
+        <fieldset class="step">
+          <legend><span class="num" [class.done]="addons().length > 0">3</span><span class="strong">Extras.</span> <span class="muted">Optional — make it yours.</span></legend>
           <div class="options">
             @for (a of p.addons; track a.id) {
               <button type="button" class="opt check" [class.on]="addonIds().includes(a.id)" (click)="toggleAddon(a.id)"
@@ -121,7 +123,7 @@
       }
 
       <!-- summary -->
-      <div class="summary" [class.ready]="ready()">
+      <div class="summary" id="summary" [class.ready]="ready()">
         <div class="sum-row">
           <div>
             <p class="sum-name">{{ p.name }}{{ size() ? ', ' + sizeText() : '' }}</p>
@@ -158,6 +160,19 @@
       </div>
     </div>
   </section>
+
+  <!-- phone sticky buy bar -->
+  <div class="buybar" role="region" aria-label="Your configuration">
+    <div class="bb-info">
+      <strong>{{ total() | rand }}</strong>
+      <span>{{ ready() ? (sizeText() + ' · ' + finish()!.name) : nextStepLabel() }}</span>
+    </div>
+    @if (ready()) {
+      <button class="btn btn-accent" type="button" (click)="addToBag()">{{ added() ? '✓ Added' : 'Add to Bag' }}</button>
+    } @else {
+      <button class="btn btn-primary" type="button" (click)="goToNextStep()">{{ nextStepButton() }}</button>
+    }
+  </div>
 
   <!-- features -->
   <section class="section bg-mist">

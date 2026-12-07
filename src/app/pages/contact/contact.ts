@@ -115,7 +115,14 @@ const TOPICS: Record<string, string> = {
     @keyframes pop { from { opacity: 0; transform: scale(.95); } }
     .check { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 18px; background: #e8f5ee; color: var(--ok); display: grid; place-items: center; font-size: 30px; }
     @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } .panel { position: static; } }
-    @media (max-width: 520px) { .row { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .row { grid-template-columns: 1fr; }
+      .wrap { padding-top: 28px; gap: 28px; }
+      .ways { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+      .way { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; }
+      .way strong { font-size: 14px; overflow-wrap: anywhere; }
+      .panel { margin-inline: -4px; padding: 22px 18px; box-shadow: var(--shadow); }
+    }
   `,
 })
 export class Contact {

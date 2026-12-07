@@ -73,10 +73,10 @@ import { RandPipe, formatRand } from '../../shared/rand.pipe';
     h2 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
     .price { margin: 0; font-size: 21px; font-weight: 600; text-align: right; min-width: 110px; }
     .meta { margin: 6px 0 0; font-size: 15px; }
-    .remove { margin-top: 14px; padding: 0; border: 0; background: none; color: var(--link); font-size: 15px; }
+    .remove { margin-top: 6px; padding: 12px 0; min-height: 44px; border: 0; background: none; color: var(--link); font-size: 15px; }
     .remove:hover { text-decoration: underline; }
-    .qty { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 980px; }
-    .qty button { width: 34px; height: 34px; background: none; border: 0; font-size: 18px; }
+    .qty { display: flex; align-items: center; justify-self: start; width: max-content; border: 1px solid var(--line); border-radius: 980px; }
+    .qty button { width: 44px; height: 44px; background: none; border: 0; font-size: 20px; }
     .qty span { min-width: 18px; text-align: center; font-weight: 600; font-size: 15px; }
     .totals { margin-left: auto; max-width: 520px; padding-top: 32px; }
     .totals > div { display: flex; justify-content: space-between; padding: 8px 0; }
@@ -89,6 +89,11 @@ import { RandPipe, formatRand } from '../../shared/rand.pipe';
       .top { grid-template-columns: 1fr; gap: 10px; }
       .price { text-align: left; }
       h2 { font-size: 19px; }
+      .head .btn { min-width: 0; width: 100%; }
+      .line { padding: 24px 0; }
+      .end { flex-direction: column-reverse; align-items: stretch; text-align: center; }
+      .end .link { justify-content: center; }
+      .grand { font-size: 21px; }
     }
   `,
 })

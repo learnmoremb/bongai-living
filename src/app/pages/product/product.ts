@@ -90,6 +90,27 @@ export class ProductPage {
     });
   }
 
+  /** Which part of the configuration still needs attention (drives the phone buy bar). */
+  readonly nextStep = computed<'size' | 'dims' | 'finish' | null>(() => {
+    if (!this.size()) return 'size';
+    if (!this.dimsValid()) return 'dims';
+    if (!this.finish()) return 'finish';
+    return null;
+  });
+  readonly nextStepLabel = computed(() =>
+    ({ size: 'Step 1 of 2 · Size', dims: 'Step 1 of 2 · Measurements', finish: 'Step 2 of 2 · Colour' } as const)[this.nextStep() ?? 'size'],
+  );
+  readonly nextStepButton = computed(() =>
+    ({ size: 'Choose size', dims: 'Add measurements', finish: 'Choose colour' } as const)[this.nextStep() ?? 'size'],
+  );
+
+  goToNextStep(): void {
+    const id = { size: 'step-size', dims: 'dim-a', finish: 'step-finish' }[this.nextStep() ?? 'size'];
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (el instanceof HTMLInputElement) setTimeout(() => el.focus({ preventScroll: true }), 400);
+  }
+
   delta(n: number): string {
     if (n === 0) return '';
     return n > 0 ? `+ ${formatRand(n)}` : `− ${formatRand(-n)}`;

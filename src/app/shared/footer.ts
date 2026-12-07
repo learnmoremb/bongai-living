@@ -67,7 +67,14 @@ import { SITE } from '../core/site.config';
     .social { display: flex; gap: 16px; }
     .social a { color: var(--ink-2); }
     .social a:hover { text-decoration: underline; }
-    @media (max-width: 734px) { .cols { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 734px) {
+      footer { font-size: 13px; }
+      .cols { grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+      .cols a, .cols span { margin-bottom: 0; padding: 8px 0; }
+      h3 { font-size: 14px; margin-top: 12px; }
+      .legal { flex-direction: column; }
+      .social a { padding: 8px 0; }
+    }
   `,
 })
 export class Footer {
