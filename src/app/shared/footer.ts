@@ -9,8 +9,8 @@ import { SITE } from '../core/site.config';
     <footer>
       <div class="inner">
         <p class="note">
-          All Bongai Living pieces are made to order in our own workshop. Prices shown are starting prices in South African Rand
-          and include VAT. Final pricing is confirmed after your fabric and size selection or an on-site measure.
+          All Bongai Living pieces are made to order in our own workshop. Pricing is quoted per order
+          once your size and fabric are chosen, or after an on-site measure.
         </p>
 
         <div class="cols">

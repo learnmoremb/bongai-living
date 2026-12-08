@@ -1,16 +1,15 @@
 import { Component, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { Option, PRODUCTS, categoryName, findProduct, fromPrice } from '../../core/catalog';
+import { Option, PRODUCTS, categoryName, findProduct } from '../../core/catalog';
 import { CartService } from '../../core/cart.service';
 import { whatsappLink } from '../../core/site.config';
-import { RandPipe, formatRand } from '../../shared/rand.pipe';
 import { ProductCard } from '../../shared/product-card';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-product',
-  imports: [RouterLink, RandPipe, ProductCard, RevealDirective],
+  imports: [RouterLink, ProductCard, RevealDirective],
   templateUrl: './product.html',
   styleUrl: './product.css',
 })
@@ -23,10 +22,6 @@ export class ProductPage {
   readonly category = computed(() => {
     const p = this.product();
     return p ? categoryName(p.category) : '';
-  });
-  readonly from = computed(() => {
-    const p = this.product();
-    return p ? fromPrice(p) : 0;
   });
 
   /* configuration — resets whenever the product changes */
@@ -59,11 +54,6 @@ export class ProductPage {
   });
 
   readonly ready = computed(() => !!this.size() && !!this.finish() && this.dimsValid());
-  readonly total = computed(() => {
-    const p = this.product();
-    if (!p) return 0;
-    return p.basePrice + (this.size()?.delta ?? 0) + this.addons().reduce((s, a) => s + a.delta, 0);
-  });
 
   readonly related = computed(() => {
     const p = this.product();
@@ -80,7 +70,7 @@ export class ProductPage {
     if (this.size()) parts.push(`size: ${this.sizeText()}`);
     if (this.finish()) parts.push(`finish: ${this.finish()!.name}`);
     if (this.addons().length) parts.push(`extras: ${this.addons().map((a) => a.label).join(', ')}`);
-    return whatsappLink(parts.join(' — ') + `. Estimated ${formatRand(this.total())}.`);
+    return whatsappLink(parts.join(' — ') + '. Could you send me a quote?');
   });
 
   constructor() {
@@ -109,11 +99,6 @@ export class ProductPage {
     const el = document.getElementById(id);
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     if (el instanceof HTMLInputElement) setTimeout(() => el.focus({ preventScroll: true }), 400);
-  }
-
-  delta(n: number): string {
-    if (n === 0) return '';
-    return n > 0 ? `+ ${formatRand(n)}` : `− ${formatRand(-n)}`;
   }
 
   toggleAddon(id: string): void {
@@ -153,7 +138,6 @@ export class ProductPage {
         size: this.sizeText(),
         finish: this.finish()!.name,
         addons: this.addons().map((a) => a.label),
-        unitPrice: this.total(),
       },
       this.qty(),
     );

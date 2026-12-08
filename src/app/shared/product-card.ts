@@ -1,11 +1,10 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Product, fromPrice } from '../core/catalog';
-import { RandPipe } from './rand.pipe';
+import { Product } from '../core/catalog';
 
 @Component({
   selector: 'app-product-card',
-  imports: [RouterLink, RandPipe],
+  imports: [RouterLink],
   template: `
     <a class="pc card" [routerLink]="['/product', product().slug]">
       <div class="media">
@@ -25,7 +24,7 @@ import { RandPipe } from './rand.pipe';
           @if (product().finishes.length > 6) { <small>+{{ product().finishes.length - 6 }}</small> }
         </div>
         <div class="foot">
-          <span class="price">From {{ from() | rand }}</span>
+          <span class="price">Made to order</span>
           <span class="btn-buy">Buy</span>
         </div>
       </div>
@@ -52,5 +51,4 @@ import { RandPipe } from './rand.pipe';
 })
 export class ProductCard {
   readonly product = input.required<Product>();
-  readonly from = computed(() => fromPrice(this.product()));
 }

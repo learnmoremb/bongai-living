@@ -8,17 +8,15 @@ export interface CartLine {
   size: string;
   finish: string;
   addons: string[];
-  unitPrice: number;
   qty: number;
 }
 
-const STORAGE_KEY = 'bongai-living.bag.v1';
+const STORAGE_KEY = 'bongai-living.bag.v2';
 
 @Injectable({ providedIn: 'root' })
 export class CartService {
   readonly lines = signal<CartLine[]>(this.load());
   readonly count = computed(() => this.lines().reduce((n, l) => n + l.qty, 0));
-  readonly subtotal = computed(() => this.lines().reduce((s, l) => s + l.unitPrice * l.qty, 0));
   /** Bumped on every add so the nav can animate the bag icon. */
   readonly pulse = signal(0);
 

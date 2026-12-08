@@ -11,8 +11,6 @@ export interface Option {
   id: string;
   label: string;
   detail?: string;
-  /** Added to the base price. */
-  delta: number;
 }
 
 export interface Finish {
@@ -29,7 +27,6 @@ export interface Product {
   category: CategoryId;
   tagline: string;
   description: string;
-  basePrice: number;
   images: string[];
   sizes: Option[];
   finishes: Finish[];
@@ -70,61 +67,61 @@ const WOOD: Finish[] = [
 
 /* ---------------- size ladders ---------------- */
 const BED_SIZES: Option[] = [
-  { id: 'single', label: 'Single', detail: '92 × 188 cm', delta: -1200 },
-  { id: 'three-quarter', label: '¾', detail: '107 × 188 cm', delta: -800 },
-  { id: 'double', label: 'Double', detail: '137 × 188 cm', delta: 0 },
-  { id: 'queen', label: 'Queen', detail: '152 × 188 cm', delta: 650 },
-  { id: 'king', label: 'King', detail: '183 × 188 cm', delta: 1650 },
+  { id: 'single', label: 'Single', detail: '92 × 188 cm' },
+  { id: 'three-quarter', label: '¾', detail: '107 × 188 cm' },
+  { id: 'double', label: 'Double', detail: '137 × 188 cm' },
+  { id: 'queen', label: 'Queen', detail: '152 × 188 cm' },
+  { id: 'king', label: 'King', detail: '183 × 188 cm' },
 ];
 const KIDS_SIZES: Option[] = [
-  { id: 'single', label: 'Single', detail: '92 × 188 cm', delta: 0 },
-  { id: 'three-quarter', label: '¾', detail: '107 × 188 cm', delta: 600 },
-  { id: 'double', label: 'Double', detail: '137 × 188 cm', delta: 1400 },
+  { id: 'single', label: 'Single', detail: '92 × 188 cm' },
+  { id: 'three-quarter', label: '¾', detail: '107 × 188 cm' },
+  { id: 'double', label: 'Double', detail: '137 × 188 cm' },
 ];
 const HEADBOARD_SIZES: Option[] = [
-  { id: 'double', label: 'Double', detail: '140 cm wide', delta: 0 },
-  { id: 'queen', label: 'Queen', detail: '155 cm wide', delta: 350 },
-  { id: 'king', label: 'King', detail: '185 cm wide', delta: 850 },
-  { id: 'wall', label: 'Full wall', detail: 'Measured on site', delta: 3800 },
+  { id: 'double', label: 'Double', detail: '140 cm wide' },
+  { id: 'queen', label: 'Queen', detail: '155 cm wide' },
+  { id: 'king', label: 'King', detail: '185 cm wide' },
+  { id: 'wall', label: 'Full wall', detail: 'Measured on site' },
 ];
 const SOFA_SIZES: Option[] = [
-  { id: '2', label: '2-Seater', detail: '180 cm', delta: 0 },
-  { id: '3', label: '3-Seater', detail: '230 cm', delta: 2600 },
-  { id: 'chaise', label: 'Chaise', detail: '280 × 160 cm', delta: 6200 },
-  { id: 'corner', label: 'Corner', detail: '280 × 280 cm', delta: 9800 },
+  { id: '2', label: '2-Seater', detail: '180 cm' },
+  { id: '3', label: '3-Seater', detail: '230 cm' },
+  { id: 'chaise', label: 'Chaise', detail: '280 × 160 cm' },
+  { id: 'corner', label: 'Corner', detail: '280 × 280 cm' },
 ];
 const WALL_SIZES: Option[] = [
-  { id: '2.4', label: '2.4 m', detail: 'Up to 65″ TV', delta: 0 },
-  { id: '3.0', label: '3.0 m', detail: 'Up to 75″ TV', delta: 3500 },
-  { id: '3.6', label: '3.6 m', detail: 'Up to 85″ TV', delta: 7200 },
-  { id: 'custom', label: 'Full wall', detail: 'Measured on site', delta: 12500 },
+  { id: '2.4', label: '2.4 m', detail: 'Up to 65″ TV' },
+  { id: '3.0', label: '3.0 m', detail: 'Up to 75″ TV' },
+  { id: '3.6', label: '3.6 m', detail: 'Up to 85″ TV' },
+  { id: 'custom', label: 'Full wall', detail: 'Measured on site' },
 ];
 
 /* ---------------- add-ons ---------------- */
 const BED_ADDONS: Option[] = [
-  { id: 'ottoman', label: 'Ottoman lift storage', detail: 'Gas-lift base with full-size storage', delta: 1850 },
-  { id: 'bench', label: 'Matching bench', detail: 'Channel-tufted, same fabric', delta: 2400 },
-  { id: 'pedestals', label: 'Pair of floating pedestals', detail: 'Wall-mounted, one drawer each', delta: 2900 },
-  { id: 'install', label: 'Delivery & assembly', detail: 'Placed, assembled, packaging removed', delta: 650 },
+  { id: 'ottoman', label: 'Ottoman lift storage', detail: 'Gas-lift base with full-size storage' },
+  { id: 'bench', label: 'Matching bench', detail: 'Channel-tufted, same fabric' },
+  { id: 'pedestals', label: 'Pair of floating pedestals', detail: 'Wall-mounted, one drawer each' },
+  { id: 'install', label: 'Delivery & assembly', detail: 'Placed, assembled, packaging removed' },
 ];
 const HEADBOARD_ADDONS: Option[] = [
-  { id: 'lights', label: 'Integrated reading lights', detail: 'Pair, with USB-C', delta: 950 },
-  { id: 'led', label: 'LED halo backlight', detail: 'Warm-white, dimmable', delta: 1250 },
-  { id: 'install', label: 'Wall mounting', detail: 'Measured, levelled, fixed', delta: 750 },
+  { id: 'lights', label: 'Integrated reading lights', detail: 'Pair, with USB-C' },
+  { id: 'led', label: 'LED halo backlight', detail: 'Warm-white, dimmable' },
+  { id: 'install', label: 'Wall mounting', detail: 'Measured, levelled, fixed' },
 ];
 const SOFA_ADDONS: Option[] = [
-  { id: 'plinth', label: 'Oak plinth base', delta: 1400 },
-  { id: 'cushions', label: 'Set of 3 scatter cushions', delta: 650 },
-  { id: 'install', label: 'Delivery & placement', delta: 650 },
+  { id: 'plinth', label: 'Oak plinth base' },
+  { id: 'cushions', label: 'Set of 3 scatter cushions' },
+  { id: 'install', label: 'Delivery & placement' },
 ];
 const WALL_ADDONS: Option[] = [
-  { id: 'led', label: 'Concealed LED lighting', detail: 'Warm-white strip, dimmable', delta: 1650 },
-  { id: 'shelves', label: 'Lit display shelving', delta: 3200 },
-  { id: 'cable', label: 'Hidden cable management', delta: 850 },
-  { id: 'install', label: 'Installation', detail: 'Our team installs on site', delta: 0 },
+  { id: 'led', label: 'Concealed LED lighting', detail: 'Warm-white strip, dimmable' },
+  { id: 'shelves', label: 'Lit display shelving' },
+  { id: 'cable', label: 'Hidden cable management' },
+  { id: 'install', label: 'Installation', detail: 'Our team installs on site' },
 ];
 
-const bed = (p: Partial<Product> & Pick<Product, 'slug' | 'name' | 'tagline' | 'description' | 'basePrice' | 'images'>): Product => ({
+const bed = (p: Partial<Product> & Pick<Product, 'slug' | 'name' | 'tagline' | 'description' | 'images'>): Product => ({
   category: 'beds',
   sizes: BED_SIZES,
   finishes: FABRICS,
@@ -148,7 +145,6 @@ const RAW: Product[] = [
     tagline: 'Deep channels. Endless comfort.',
     description:
       'Our signature bed. Plump, hand-stitched channels wrap the headboard and footboard, framing your mattress like a soft sculpture. Built to order in the size and fabric you choose.',
-    basePrice: 8950,
     isNew: true,
     images: [img('bed-channel-cream-suite'), img('bed-white-channel-wide'), img('bed-channel-ivory'), img('bed-channel-white-workshop')],
     features: ['Wraparound channel-tufted footboard', 'Extra-tall 140 cm headboard', 'Hand-stitched in our workshop', 'Every fabric, every size'],
@@ -159,7 +155,6 @@ const RAW: Product[] = [
     tagline: 'A cloud with an oak horizon.',
     description:
       'Rounded bouclé softness on a floating oak plinth. Nimbus pairs a cushioned headboard with wing panels that hug your bedside tables.',
-    basePrice: 7600,
     isNew: true,
     images: [img('bed-cloud-oak'), img('bed-cream-leather-trim'), img('bed-cube-boucle')],
     finishes: FABRICS.slice(0, 4),
@@ -171,7 +166,6 @@ const RAW: Product[] = [
     tagline: 'Scalloped, statement, serene.',
     description:
       'Graduated scallop panels rise from the frame like a shell. Coral turns the bed into the centrepiece of the room — in soft neutrals or bold blush.',
-    basePrice: 7250,
     images: [img('bed-scallop-ivory'), img('bed-blush-scallop'), img('bed-silver-scallop')],
     features: ['Seven sculpted scallop panels', 'Floor-standing headboard', 'Padded side rails', 'Available up to King'],
   }),
@@ -181,7 +175,6 @@ const RAW: Product[] = [
     tagline: 'Tall panels. Quiet luxury.',
     description:
       'Four oversized vertical panels and a clean, low base. Monarch is restraint done beautifully — the bed that works in every room.',
-    basePrice: 5800,
     images: [img('bed-panel-grey'), img('bed-white-wings'), img('bed-sleigh-cream')],
     features: ['Panelled 130 cm headboard', 'Optional wingback sides', 'Low-profile padded base', 'Our best value'],
   }),
@@ -191,7 +184,6 @@ const RAW: Product[] = [
     tagline: 'Classic Chesterfield, made modern.',
     description:
       'Deep diamond buttoning on a curved headboard and matching footboard. Regent brings hotel-suite grandeur home.',
-    basePrice: 9400,
     images: [img('bed-chesterfield'), img('headboard-tufted-black')],
     features: ['Hand-buttoned diamond tufting', 'Curved crown headboard', 'Buttoned footboard', 'Velvet or bouclé'],
   }),
@@ -201,7 +193,6 @@ const RAW: Product[] = [
     tagline: 'All the storage. None of the clutter.',
     description:
       'A full gas-lift ottoman base hides a whole wardrobe’s worth of space beneath your mattress. Lifts with one hand, closes softly.',
-    basePrice: 7950,
     images: [img('bed-ottoman-lift'), img('bed-ottoman-beige'), img('bed-charcoal-ottoman')],
     addons: BED_ADDONS.filter((a) => a.id !== 'ottoman'),
     features: ['Gas-lift ottoman included', 'Full-footprint storage', 'Soft-close struts', 'Channel or plain headboard'],
@@ -212,7 +203,6 @@ const RAW: Product[] = [
     tagline: 'Wall to wall. Floor to ceiling.',
     description:
       'An extra-wide channel headboard that spans the wall and wraps your pedestals. Pair with a matching base for a fully tailored suite.',
-    basePrice: 11900,
     images: [img('bed-emerald-channel'), img('bed-taupe-channel'), img('bed-grey-wall-panel'), img('bed-channel-grey-wide'), img('bed-channel-sand')],
     features: ['Headboard up to 3.2 m wide', 'Wraps bedside tables', 'Rich velvet palette', 'Made to your wall'],
   }),
@@ -222,7 +212,6 @@ const RAW: Product[] = [
     tagline: 'The five-star bedroom, complete.',
     description:
       'Bed, wall-height headboard, floating pedestals and a channel bench — designed together, installed together. Suite is a whole room in one order.',
-    basePrice: 16500,
     images: [img('bed-hotel-suite'), img('bed-suite-bench'), img('bed-leather-frame-bench'), img('bed-marble-square')],
     addons: BED_ADDONS.filter((a) => a.id !== 'bench' && a.id !== 'pedestals'),
     features: ['Bench & pedestals included', 'Optional LED wall panels', 'Design consultation included', 'Installed by our team'],
@@ -236,7 +225,6 @@ const RAW: Product[] = [
     tagline: 'Sweet dreams, in full bloom.',
     description:
       'Rounded petal panels in soft pastel tones. Petal grows with your child — choose a single today and the same design in a double later.',
-    basePrice: 5400,
     images: [img('bed-kids-pastel'), img('bed-kids-pink-arch')],
     sizes: KIDS_SIZES,
     finishes: KIDS_FABRICS,
@@ -257,11 +245,10 @@ const RAW: Product[] = [
     tagline: 'Two beds. One shared story.',
     description:
       'A continuous scalloped headboard that spans two singles — perfect for siblings and sleepovers.',
-    basePrice: 9800,
     images: [img('bed-twin-blue-scallop'), img('bed-kids-grey-scallop'), img('bed-twin-charcoal')],
     sizes: [
-      { id: '2-single', label: '2 × Single', detail: 'Shared headboard', delta: 0 },
-      { id: '2-34', label: '2 × ¾', detail: 'Shared headboard', delta: 1500 },
+      { id: '2-single', label: '2 × Single', detail: 'Shared headboard' },
+      { id: '2-34', label: '2 × ¾', detail: 'Shared headboard' },
     ],
     finishes: KIDS_FABRICS,
     addons: BED_ADDONS.filter((a) => a.id !== 'bench'),
@@ -281,7 +268,6 @@ const RAW: Product[] = [
     tagline: 'Turn the wall into art.',
     description:
       'Upholstered chevron panels running floor to ceiling, flanked by fluted columns and warm sconces. A feature wall you can lean on.',
-    basePrice: 6900,
     images: [img('headboard-chevron-wall'), img('headboard-navy-wall')],
     sizes: HEADBOARD_SIZES,
     finishes: FABRICS,
@@ -300,7 +286,6 @@ const RAW: Product[] = [
     tagline: 'Floating oak. Soft light.',
     description:
       'An upholstered panel framed in oak, with floating pedestals and integrated reading lights. Calm, built-in, hotel-grade.',
-    basePrice: 7800,
     images: [img('headboard-floating-oak'), img('headboard-oak-frame'), img('headboard-panel-lights')],
     sizes: HEADBOARD_SIZES,
     finishes: FABRICS.slice(0, 4),
@@ -319,7 +304,6 @@ const RAW: Product[] = [
     category: 'headboards',
     tagline: 'Simply channelled. Simply right.',
     description: 'A freestanding channel headboard with gentle wings. Upgrade an existing base in an afternoon.',
-    basePrice: 3400,
     images: [img('headboard-studio')],
     sizes: HEADBOARD_SIZES.slice(0, 3),
     finishes: FABRICS,
@@ -337,7 +321,6 @@ const RAW: Product[] = [
     tagline: 'Channel-tufted, cloud-soft.',
     description:
       'Our channel-tufted sofa with rolled arms and a slim oak plinth. From an intimate two-seater to a full corner — every Ripple is built to fit your room.',
-    basePrice: 8900,
     images: [img('sofa-channel-studio'), img('sofa-channel-white'), img('sofa-loveseat-workshop')],
     sizes: SOFA_SIZES,
     finishes: FABRICS,
@@ -356,7 +339,6 @@ const RAW: Product[] = [
     category: 'sofas',
     tagline: 'Room for everyone.',
     description: 'Ripple, extended. L-shaped and chaise configurations for family movie nights and slow Sundays.',
-    basePrice: 15900,
     images: [img('sofa-corner-boucle'), img('sofa-corner-cream'), img('sofa-chaise-sand'), img('sofa-chaise-wide'), img('sofa-top-view')],
     sizes: SOFA_SIZES.slice(2),
     finishes: FABRICS,
@@ -378,7 +360,6 @@ const RAW: Product[] = [
     tagline: 'Warm oak rhythm.',
     description:
       'Fluted oak slats, a floating console and concealed cabling. The Slat Wall makes your TV disappear into the architecture.',
-    basePrice: 14500,
     images: [img('tvwall-oak-slat'), img('tvwall-herringbone'), img('tvwall-charcoal-oak'), img('tvwall-grey-slat')],
     sizes: WALL_SIZES,
     finishes: WOOD,
@@ -397,7 +378,6 @@ const RAW: Product[] = [
     tagline: 'Stone, light and shadow.',
     description:
       'A marble-effect feature panel, backlit with warm LED and framed by slats. The cinematic centrepiece for your lounge.',
-    basePrice: 18900,
     isNew: true,
     images: [img('tvwall-marble-led'), img('tvwall-marble-gold'), img('tvwall-marble-slat')],
     sizes: WALL_SIZES,
@@ -414,7 +394,6 @@ const RAW: Product[] = [
     tagline: 'Everything in its place.',
     description:
       'A full media wall with lit glass cabinets, display shelving and generous storage. Designed around the way you live.',
-    basePrice: 22500,
     images: [img('tvwall-cabinet-suite'), img('tvwall-glass-cabinet'), img('tvwall-gallery'), img('tvwall-stone-dark'), img('tvwall-black-gloss'), img('tvwall-white-frame'), img('tvwall-oak-shelves')],
     sizes: WALL_SIZES,
     finishes: WOOD,
@@ -431,11 +410,10 @@ const RAW: Product[] = [
     category: 'furniture',
     tagline: 'A bedside table with a curve.',
     description: 'Interlocking curved fronts in gloss white and oak. Two soft-close drawers.',
-    basePrice: 2450,
     images: [img('pedestal-wave')],
     sizes: [
-      { id: '1', label: 'Single', delta: 0 },
-      { id: '2', label: 'Pair', delta: 2250 },
+      { id: '1', label: 'Single' },
+      { id: '2', label: 'Pair' },
     ],
     finishes: WOOD.slice(0, 3),
     addons: [],
@@ -455,12 +433,12 @@ const DIMS: Record<CategoryId, [string, string]> = {
   furniture: ['Width', 'Height'],
 };
 
-/** Every product can be made to any size: add a "Custom size" option priced like the largest standard size. */
+/** Every product can be made to any size: add a "Custom size" option. */
 export const PRODUCTS: Product[] = RAW.map((p) => {
   const hasCustom = p.sizes.some((s) => s.id === 'custom');
   const sizes = hasCustom
     ? p.sizes.map((s) => (s.id === 'custom' ? { ...s, label: 'Custom size', detail: 'Your exact measurements' } : s))
-    : [...p.sizes, { id: 'custom', label: 'Custom size', detail: 'Your exact measurements', delta: Math.max(...p.sizes.map((s) => s.delta)) + 500 }];
+    : [...p.sizes, { id: 'custom', label: 'Custom size', detail: 'Your exact measurements' }];
   return { ...p, sizes, dims: p.dims ?? DIMS[p.category] };
 });
 
@@ -479,11 +457,6 @@ export function findProduct(slug: string): Product | undefined {
 
 export function categoryName(id: CategoryId): string {
   return CATEGORIES.find((c) => c.id === id)?.name ?? id;
-}
-
-/** Lowest price across the size ladder. */
-export function fromPrice(p: Product): number {
-  return p.basePrice + Math.min(0, ...p.sizes.map((s) => s.delta));
 }
 
 export interface GalleryItem {

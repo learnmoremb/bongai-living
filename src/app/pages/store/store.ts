@@ -1,10 +1,10 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CATEGORIES, CategoryId, PRODUCTS, categoryName, fromPrice } from '../../core/catalog';
+import { CATEGORIES, CategoryId, PRODUCTS, categoryName } from '../../core/catalog';
 import { ProductCard } from '../../shared/product-card';
 import { RevealDirective } from '../../shared/reveal.directive';
 
-type Sort = 'featured' | 'price-asc' | 'price-desc' | 'new';
+type Sort = 'featured' | 'name' | 'new';
 
 @Component({
   selector: 'app-store',
@@ -44,8 +44,7 @@ type Sort = 'featured' | 'price-asc' | 'price-desc' | 'new';
           <select class="input" [value]="sort()" (change)="sort.set($any($event.target).value)">
             <option value="featured">Featured</option>
             <option value="new">Newest</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
+            <option value="name">Name: A–Z</option>
           </select>
         </label>
       </div>
@@ -143,8 +142,7 @@ export class Store {
     const a = this.active();
     const items = PRODUCTS.filter((p) => !a || p.category === a);
     switch (this.sort()) {
-      case 'price-asc': return [...items].sort((x, y) => fromPrice(x) - fromPrice(y));
-      case 'price-desc': return [...items].sort((x, y) => fromPrice(y) - fromPrice(x));
+      case 'name': return [...items].sort((x, y) => x.name.localeCompare(y.name));
       case 'new': return [...items].sort((x, y) => Number(!!y.isNew) - Number(!!x.isNew));
       default: return items;
     }

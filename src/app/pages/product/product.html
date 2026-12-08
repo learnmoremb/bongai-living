@@ -4,7 +4,7 @@
     <div class="container subnav-inner">
       <span class="sub-title">{{ p.name }}</span>
       <div class="sub-right">
-        <span class="muted sub-price">{{ ready() ? (total() | rand) : 'From ' + (from() | rand) }}</span>
+        <span class="muted sub-price">Made to order</span>
         <a class="btn btn-accent btn-xs" href="#configure">Buy</a>
       </div>
     </div>
@@ -46,7 +46,7 @@
       </div>
       <h1 class="name">Buy {{ p.name }}</h1>
       <p class="tagline">{{ p.tagline }}</p>
-      <p class="from">From {{ from() | rand }}</p>
+      <p class="from">Made to order · price on request</p>
       <p class="desc">{{ p.description }}</p>
 
       <!-- size -->
@@ -59,7 +59,6 @@
                 <span class="opt-label">{{ s.label }}</span>
                 @if (s.detail) { <span class="opt-detail">{{ s.detail }}</span> }
               </span>
-              <span class="opt-price">{{ p.basePrice + s.delta | rand }}</span>
             </button>
           }
         </div>
@@ -82,7 +81,7 @@
             @if (!dimsValid() && (dimA() != null || dimB() != null)) {
               <p class="error">Please enter both measurements between 30 and 1000 cm.</p>
             }
-            <p class="hint">Not sure? Pick any size and we’ll confirm exact measurements — or <a class="link" routerLink="/contact" [queryParams]="{ topic: 'consultation' }">book a free measure</a>. Final price is confirmed with your measurements.</p>
+            <p class="hint">Not sure? Pick any size and we’ll confirm exact measurements — or <a class="link" routerLink="/contact" [queryParams]="{ topic: 'consultation' }">book a free measure</a>. We’ll quote you once we have your measurements.</p>
           </div>
         }
       </fieldset>
@@ -115,7 +114,6 @@
                   <span class="opt-label">{{ a.label }}</span>
                   @if (a.detail) { <span class="opt-detail">{{ a.detail }}</span> }
                 </span>
-                <span class="opt-price">{{ a.delta === 0 ? 'Included' : delta(a.delta) }}</span>
               </button>
             }
           </div>
@@ -132,7 +130,6 @@
               @for (a of addons(); track a.id) { · {{ a.label }} }
             </p>
           </div>
-          <p class="sum-total">{{ total() | rand }}</p>
         </div>
         <p class="muted small lead-time">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8zM6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>
@@ -164,7 +161,7 @@
   <!-- phone sticky buy bar -->
   <div class="buybar" role="region" aria-label="Your configuration">
     <div class="bb-info">
-      <strong>{{ total() | rand }}</strong>
+      <strong>{{ p.name }}</strong>
       <span>{{ ready() ? (sizeText() + ' · ' + finish()!.name) : nextStepLabel() }}</span>
     </div>
     @if (ready()) {
