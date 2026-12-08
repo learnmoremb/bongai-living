@@ -8,7 +8,7 @@ export const SITE = {
   /** International format, digits only — used for wa.me links. */
   whatsapp: '263782555257',
   phoneDisplay: '+263 78 255 5257',
-  email: 'hello@bongailiving.co.za',
+  email: 'learnmoremb@gmail.com',
   address: 'Showroom & workshop — by appointment',
   hours: 'Mon–Fri 08:00–17:00 · Sat 09:00–13:00',
   instagram: 'https://instagram.com/',
